@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>연세 로스쿨 3년 전략</title>
-<meta name="claude:search" content="연세대 로스쿨 3년 공부 전략. 끌어서 보는 학기별 할 일과 과목 비중, 변호사시험 점수 시뮬레이터, 유급·재수강 규정, 사례형 타이머, 복습 날짜 계산, 진로별 준비 시점, 2027년 일정.">
+<meta name="claude:search" content="연세대 로스쿨 3년 공부 전략. 입학 전 민법 선행 계획, 학년별 과목 이수표, 연세대 특성화와 장학금, 끌어서 보는 학기별 할 일과 과목 비중, 변호사시험 점수 시뮬레이터, 유급·재수강 규정, 사례형 타이머, 복습 날짜 계산, 진로별 준비 시점, 2027년 일정.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1524">
@@ -224,7 +224,73 @@ footer{padding-block:clamp(72px,10vw,128px) 72px}
 footer ol{columns:2;column-gap:64px;padding-left:1.5em;font-size:.96rem}
 footer li{margin-bottom:8px;break-inside:avoid}
 
+.steps{margin:10px 0 0}
+.steps details{border-bottom:1px solid var(--line)}
+.steps summary{display:grid;grid-template-columns:1fr auto;gap:2px 16px;
+  padding:14px 0;cursor:pointer;list-style:none;
+  touch-action:manipulation}
+.steps summary::-webkit-details-marker{display:none}
+.steps summary b{font-family:var(--serif);font-size:1.12rem}
+.steps summary i{grid-column:1/-1;height:8px;background:var(--soft);
+  position:relative}
+.steps summary i::before{content:"";position:absolute;inset:0;
+  left:var(--a);width:var(--b);background:var(--c0)}
+.steps details p{margin:4px 0 12px}
+.fin{font:700 clamp(1.5rem,3vw,2.1rem)/1.4 var(--serif);
+  letter-spacing:-.02em;margin:18px 0 6px;min-height:2.8em}
+.case{background:var(--c0);color:var(--on);border-radius:16px;
+  padding:clamp(22px,4vw,44px);margin-top:56px}
+.case sup{color:inherit}
+.case h3{font-size:clamp(1.35rem,3vw,2rem)}
+.case ol{list-style:none;padding:0;margin:22px 0;display:grid;
+  gap:12px 32px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.case li{border-top:2px solid var(--on);padding-top:12px;min-height:11em}
+.case li b{display:block}
+.case li p{margin:8px 0 0}
+.case button{background:var(--on);color:light-dark(#101a30,#e9eef9);
+  border-color:var(--on)}
+.case :focus-visible{outline-color:var(--on)}
+
+.need{display:grid;gap:10px 48px;margin:26px 0 8px;
+  grid-template-columns:repeat(2,minmax(0,1fr))}
+.need div{display:grid;grid-template-columns:7.6em 1fr 6.4em;gap:14px;
+  align-items:center}
+.need i{height:10px;background:var(--soft);overflow:hidden}
+.need i::before{content:"";display:block;height:100%;
+  background:var(--act);transform:scaleX(var(--f));
+  transform-origin:0 50%;transition:transform .26s var(--out)}
+.need em{font-style:normal;text-align:right}
+.years{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:40px;margin-top:34px}
+#yb{display:none;margin-top:26px}
+.sem{border-top:3px solid var(--ink);padding-top:14px}
+.sem+.sem{margin-top:36px}
+.sem h4{margin:0;font:700 1.2rem/1.5 var(--serif);display:flex;
+  justify-content:space-between;gap:12px}
+.sem ul{list-style:none;margin:8px 0 14px;padding:0}
+.sem li{display:flex;align-items:center;gap:10px;min-height:48px;
+  border-bottom:1px solid var(--line);line-height:1.4}
+.sem li::before{content:"";flex:none;width:5px;height:26px;
+  background:var(--k)}
+.sem li span{flex:1;min-width:0;padding:6px 0}
+.sem li small{display:block;color:var(--sub);font-size:.86rem}
+.ic{flex:none;width:44px;min-height:44px;padding:0;border-color:transparent;
+  display:grid;place-items:center}
+.ic+.ic{margin-left:-10px}
+.add{display:flex;gap:8px}
+select{font:inherit;color:var(--ink);background:var(--bg);flex:1;
+  min-width:0;min-height:46px;border:1px solid var(--edge);
+  border-radius:10px;padding:6px 10px}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 18px}
+.key span::before{content:"";display:inline-block;width:5px;height:16px;
+  background:var(--k);margin-right:8px;vertical-align:-2px}
+
 @media(max-width:760px){
+  .case ol,.need,.years{grid-template-columns:minmax(0,1fr)}
+  .case li{min-height:0}
+  #yb{display:flex}
+  .years>div:not(.on){display:none}
+  .need div{grid-template-columns:7em 1fr 5.8em;gap:10px}
   .panel,.g{grid-template-columns:minmax(0,1fr)}
   .law div{grid-template-columns:1fr;gap:4px}
   .law dt small{display:inline;margin-left:8px}
@@ -286,10 +352,126 @@ footer li{margin-bottom:8px;break-inside:avoid}
 체크한 내용은 이 브라우저에만 저장돼요.</p>
 
 <nav aria-label="목차"><div class="w">
-<a href="#exam">시험 점수</a><a href="#rule">학칙</a>
+<a href="#pre">입학 전 민법</a><a href="#ys">연세대</a>
+<a href="#plan">이수표</a><a href="#exam">시험 점수</a><a href="#rule">학칙</a>
 <a href="#way">공부 도구</a><a href="#sub">과목</a>
 <a href="#work">진로</a><a href="#date">일정</a>
 <a href="#src">출처</a></div></nav>
+
+<section id="pre" class="w">
+<h2>입학 전에는 민법 전체를 한 번만 빠르게</h2>
+<p>연세대는 첫 학기에 계약법Ⅰ과 불법행위법이 함께 열려요.<sup>13</sup> 민법
+전체 지도를 그려 두면 첫 달 수업이 덜 낯설어요. 선행이 필수는 아니지만 많은
+학생이 하고 와요.<sup>21</sup></p>
+<div class="g">
+<div>
+<h3>하루 몇 시간씩 하면 될까요?</h3>
+<p>민법 기본서 한 권이 2,000쪽쯤이라 읽는 데만 약 200시간이
+걸려요.<sup>20</sup></p>
+<label for="ph">하루 공부 시간 <b class="num" id="phv"></b></label>
+<input id="ph" type="range" min="2" max="10" value="5">
+<label for="pd">일주일에 공부하는 날 <b class="num" id="pdv"></b></label>
+<input id="pd" type="range" min="3" max="7" value="6">
+<div class="set" style="margin-top:14px;gap:14px 24px">
+<div><label for="ps">시작하는 날</label><br>
+<input id="ps" type="date"></div>
+<div><label for="pe">개강하는 날</label><br>
+<input id="pe" type="date" value="2027-03-02"></div></div>
+<p class="fin num" id="pf" role="status"></p>
+<p class="n">개강일은 예시예요. 연세대 학사일정이 나오면 바꿔 주세요. 하루 8시간씩
+20일이 하루 4시간씩 50일보다 낫다는 조언이 있어요. 민법은 앞부분을 금방 잊어서
+짧게 몰아 보는 편이 유리하다는 이유예요.<sup>20</sup></p>
+</div>
+<div>
+<h3>이 순서로 읽어요</h3>
+<p>막대는 200시간 가운데 각 단계의 자리예요. 누르면 볼 조문과 확인 질문이
+나와요.</p>
+<div class="steps num" id="steps"></div>
+<p class="n" style="margin-top:14px">순서는 의견이 갈려요. 조문 순서대로 물권을
+먼저 본 학생도 있고,<sup>21</sup> 계약법을 먼저 보는 흐름이 늘었다는 강사도
+있어요.<sup>20</sup> 여기서는 연세대 첫 학기 과목에 맞춰 계약을 앞에 뒀어요.
+시간 배분은 제안이에요.</p>
+</div>
+</div>
+<div class="case">
+<h3>집 한 채를 두 사람에게 팔았다면?</h3>
+<p>A가 집을 B에게 팔기로 하고 중도금까지 받았어요. 그런데 C에게 다시 팔고 등기를
+넘겨줬어요. 한 사건에 총칙, 채권, 물권이 모두 나와요.<sup>22</sup></p>
+<ol id="cs" aria-live="polite"></ol>
+<button id="cb"></button>
+</div>
+<div class="g">
+<div><h3>입학 전에 할 일은 여기까지</h3>
+<p>민법 1회독, 매일 쉬운 사례 하나, 책상에 앉아 있는 습관이면 충분해요. 시간이
+남으면 형법총론을 봐요.<sup>21</sup></p>
+<p>사례는 답을 외우지 말고 누가 누구에게 어느 조문으로 무엇을 청구하는지만
+적어요.</p></div>
+<div><h3>입학 전에 미뤄도 되는 것</h3>
+<p>요약집 만들기, 학설 외우기, 판례 번호 외우기는 뒤로 미뤄요. 친족상속법은 2학년
+2학기 과목이라<sup>17</sup> 뼈대만 훑어요.</p>
+<p>연세대가 여는 입학 전 민법 강의가 있는지는 공개된 안내에서 찾지 못했어요. 합격자
+안내 메일과 공지를 확인하세요.</p></div>
+</div>
+</section>
+
+<section id="ys" class="w">
+<h2>연세대라서 쓸 수 있는 것들</h2>
+<p>연세대는 세 분야를 특성화로 내세워요.<sup>18</sup> 관심 있는 쪽을 누르면 어떤
+과목이 이어지는지 보여요.</p>
+<div class="set" id="tb" role="group" aria-label="특성화 분야"></div>
+<div id="tk" aria-live="polite" style="margin-top:22px"></div>
+<dl class="law">
+<div><dt>첫 시험 공부법 <small>연세대 16기 수기</small></dt>
+<dd>첫 시험에서는 사례 문제를 직접 풀지 않고 해설을 베끼듯 공부해 결과가
+아쉬웠대요. 다음 시험에는 계약법 문제를 되풀이해 풀었어요.<sup>19</sup></dd>
+<dd>해설을 보기 전에 10분이라도 목차를 직접 써요.</dd></div>
+<div><dt>장학금 <small>재학생 약 절반</small></dt>
+<dd>교내 장학금의 70% 이상을 가정 형편을 기준으로 먼저 줘요. 자유장학금은 전 학기
+평균 2.0 이상, 진리장학금은 직전 학기 성적이 기준이에요.<sup>18</sup></dd>
+<dd>학기마다 공지를 보고 직접 신청해요.</dd></div>
+<div><dt>공익법률지원센터 <small>광복관 216호</small></dt>
+<dd>실제 법률상담에 참여하는 곳이에요.<sup>19</sup> 민사리걸클리닉은
+2학점이고<sup>17</sup> 클리닉 과목은 모두 5학점까지만 인정돼요.<sup>2</sup></dd>
+<dd>응용실무 학점이 필요할 때 넣으면 좋아요.</dd></div>
+<div><dt>학회와 동아리 <small>20곳 이상</small></dt>
+<dd>의료·과학기술법 센터와 협력하는 학회는 의과대학과 공동연구를 하고, 젊은 예술가를 위한
+법률지원실은 예술가를 도와요.<sup>19</sup></dd>
+<dd>1학년에는 하나만 골라요.</dd></div>
+<div><dt>교수님 면담 <small>학기마다 시간표 공지</small></dt>
+<dd>학교가 교수별 학생 면담 가능 시간을 공지해요.<sup>18</sup></dd>
+<dd>중간고사 뒤에 답안을 들고 가요.</dd></div>
+<div><dt>동기 구성 <small>2026년 입학 132명</small></dt>
+<dd>서울대 46명, 연세대 44명, 고려대 20명이에요.<sup>18</sup></dd>
+<dd>출신이 다른 동기와 답안을 바꿔 읽어요.</dd></div>
+</dl>
+</section>
+
+<section id="plan" class="w">
+<h2>90학점을 채우는 학년별 이수표</h2>
+<p>필수과목은 학교 편성표대로 넣었고, 선택과목은 시험 과목을 먼저 채운
+제안이에요.<sup>2, 17</sup> 과목을 옮기거나 빼고, 새로 넣어 보세요. 졸업 요건이
+바로 다시 계산돼요.</p>
+<div class="need num" id="need"></div>
+<p id="pm" role="status" style="font-weight:600;min-height:1.75em"></p>
+<div class="key n" id="key" aria-hidden="true"></div>
+<div class="set"><button id="p0">추천안으로 되돌리기</button>
+<button id="p1">필수만 남기기</button></div>
+<div class="set" id="yb" role="group" aria-label="학년"></div>
+<div class="years num" id="years"></div>
+<p class="tip"><b>수강신청 전에 확인하세요.</b> 학교 편성표의 과목 144개 가운데
+학기와 학점을 확인한 과목만 담았어요. 학기마다 실제로 열리는 과목은 달라요. 2027년
+1학기 수강신청에는 바뀐 점이 있다는 공지가 있으니 꼭 읽어 보세요.<sup>18</sup></p>
+<div class="g" style="margin-top:32px">
+<div><h3>계약법Ⅱ는 언제 듣나요?</h3>
+<p>학교 자료끼리 달라요. 학년별 교육과정에는 1학년 2학기,<sup>13</sup> 과목
+편성표에는 1학년 1학기로 나와요.<sup>17</sup> 여기서는 2학기에 넣었고, 옮길 수
+있어요.</p></div>
+<div><h3>재판실무 과목은 왜 없나요?</h3>
+<p>사법연수원이 2학년 2학기에 형사재판실무, 3학년 1학기에 민사재판실무를 여러
+로스쿨에서 가르쳐요.<sup>23</sup> 연세대에서 몇 학점인지 확인하지 못해 계산에서
+뺐어요. 들을 계획이면 그 학기에 자리를 남겨 두세요.</p></div>
+</div>
+</section>
 
 <section id="exam" class="w">
 <h2>총점의 55%가 사례형, 42%가 민사법</h2>
@@ -339,7 +521,7 @@ B0 이하 학점은 무효가 돼요.<sup>2, 3</sup></dd>
 <div><dt>졸업 학점 <small>제41조</small></dt>
 <dd>90학점 중 필수 35, 기반 18, 심화 12, 응용실무 5 이상. 학기당 최대
 20학점이에요.<sup>2</sup></dd>
-<dd>1학년 32, 2학년 38, 3학년 20학점으로 앞에 몰아요(제안).</dd></div>
+<dd>2학년까지 70학점을 채우고 3학년은 가볍게 가요(제안).</dd></div>
 <div><dt>졸업시험 <small>제50조</small></dt>
 <dd>모의시험으로 대신해요. 6월과 8월 평균으로 정하고, 떨어지면 10월에 한 번
 더 봐요.<sup>4</sup></dd>
@@ -440,7 +622,9 @@ B0 이하 학점은 무효가 돼요.<sup>2, 3</sup></dd>
 <footer id="src" class="w">
 <h2>출처</h2>
 <p class="n">2026년 12월 27일에 확인했어요. 합격수기와 학원 자료는 한 사람이나
-한 곳의 의견이에요. 규정과 일정은 바뀔 수 있어요.</p>
+한 곳의 의견이에요.
+연세대 홈페이지가 열리지 않아 교과목 편성, 장학, 학회 안내는 검색엔진에 저장된
+내용으로 확인했어요. 규정과 일정은 바뀔 수 있어요.</p>
 <ol id="refs"></ol>
 </footer>
 <script>
@@ -495,7 +679,7 @@ var S=[
 "형사재판실무 수강, 검사 희망이면 검찰실무1도",
 "형사 기록형 답안 틀을 손에 익히기",
 "공법은 주 4시간이라도 유지",
-"2학년 38학점을 채웠는지 확인"],
+"2학년까지 70학점을 채웠는지 확인"],
 "형사법만 하다가 민법 놓기. 민사법 배점은 형사법의 1.75배예요.",
 [32,45,18,5]],
 ["2학년 겨울","전 범위 1회독",[
@@ -750,6 +934,212 @@ $("cal").innerHTML=[
  return "<tr><th>"+r[0]+"</th><td>"+r[1]+"</td><td>"+(n===null?
  "확인 필요":n>0?n+"일 뒤":n===0?"오늘":"지났어요")+"</td></tr>"}).join("");
 
+/* 날짜 도우미 */
+function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+
+ "-"+("0"+d.getDate()).slice(-2)}
+function read(id){var v=$(id).value.split("-");
+ return v.length<3?null:new Date(+v[0],v[1]-1,+v[2])}
+
+/* 입학 전 민법: 이름, 시간, 볼 조문, 확인 질문 */
+var M=[
+["민법총칙",45,"의사표시(제107~110조), 대리(제114조, 제126조), "+
+"소멸시효(제162조)를 중심으로 봐요.",
+"속아서 판 물건을 사정을 모르는 사람이 다시 샀다면 돌려받을 수 있을까요?"],
+["계약과 채권총론",60,"채무불이행(제390조), 동시이행(제536조), 이행불능 "+
+"해제(제546조), 하자담보(제580조), 임대차(제618조)를 봐요. 채권자대위권(제404조)과 "+
+"채권자취소권(제406조)은 뜻만 잡아요.",
+"물건을 못 받았을 때 매수인이 할 수 있는 일을 세 가지 말할 수 있나요?"],
+["불법행위와 부당이득",25,"부당이득(제741조), 불법행위(제750조), "+
+"사용자책임(제756조), 공동불법행위(제760조)를 봐요.",
+"배달 기사가 사고를 냈다면 사장에게도 책임을 물을 수 있을까요?"],
+["물권과 담보",50,"등기(제186조), 물권적 청구권(제213~214조), "+
+"취득시효(제245조), 공유(제262조), 저당권(제356조)을 봐요. 연세대에서는 "+
+"1학년 2학기 과목이에요.",
+"돈을 다 냈는데 등기를 못 받았다면 집주인은 누구일까요?"],
+["사례로 잇기",20,"단원마다 풀었던 쉬운 사례를 다시 풀어요. 총칙, 채권, 물권이 "+
+"함께 나오는 문제를 골라요.",
+"처음 보는 사례에서 누가 누구에게 무엇을 청구하는지 5분 안에 적을 수 있나요?"]];
+(function(){var a=0;
+$("steps").innerHTML=M.map(function(m,i){var h=
+ '<details name="mm"'+(i?"":" open")+'><summary><b>'+m[0]+
+ '</b><span class="n"></span><i style="--a:'+a/2+"%;--b:"+m[1]/2+
+ '%"></i></summary><p>'+m[2]+"</p><p><b>확인 질문</b> "+m[3]+
+ "</p></details>";a+=m[1];return h}).join("")})();
+function pre(){
+ var h=+$("ph").value,d=+$("pd").value,a=read("ps"),e=read("pe");
+ $("phv").textContent=h+"시간";$("pdv").textContent=d+"일";
+ function at(x){var n=Math.ceil(x/h),w=Math.floor((n-1)/d);
+  return new Date(a.getFullYear(),a.getMonth(),
+   a.getDate()+w*7+(n-1)%d)}
+ var sp=document.querySelectorAll("#steps summary span"),x=0;
+ M.forEach(function(m,i){x+=m[1];
+  sp[i].textContent=m[1]+"시간"+(a?", "+(at(x).getMonth()+1)+"월 "+
+   at(x).getDate()+"일까지":"")});
+ if(!a||!e){$("pf").textContent="시작하는 날과 개강하는 날을 골라 주세요.";
+  return}
+ var z=at(200),g=Math.round((e-z)/864e5);
+ if(g>0)$("pf").textContent=day(z)+"에 끝나요. 개강까지 "+g+"일 남아요.";
+ else{var k=h;for(;k<=12;k++){h=k;if(at(200)<e)break}
+  $("pf").textContent=k<=12?"개강 전에 못 끝내요. 하루 "+k+
+   "시간이면 맞출 수 있어요.":
+   "개강 전에 다 보기는 어려워요. 앞의 두 단계만 먼저 끝내요."}}
+$("ps").value=iso(now);
+["ph","pd","ps","pe"].forEach(function(i){$(i).oninput=pre});pre();
+
+/* 이중매매 */
+var X=[["집은 지금 누구 것일까요?","C예요. 부동산은 등기해야 넘어와요. B는 돈을 냈어도 "+
+"아직 주인이 아니에요. 제186조, 물권법."],
+["B는 A에게 무엇을 할 수 있을까요?","A 때문에 집을 넘겨받을 수 없게 됐으니 계약을 "+
+"해제하고 손해배상을 청구해요. 제546조와 제390조, 채권법."],
+["C가 A를 부추겨 팔게 했다면요?","C가 배임에 적극 가담했다면 두 번째 매매는 무효예요. "+
+"제103조, 민법총칙."],
+["그럼 B가 집을 찾아올 수 있을까요?","B는 A를 대신해서 C 앞 등기를 지우라고 청구해요. "+
+"제404조, 채권총론."]],xi=0;
+function story(){
+ $("cs").innerHTML=X.map(function(x,i){return i>xi?"":"<li><b>"+x[0]+
+  "</b>"+(i<xi?"<p>"+x[1]+"</p>":"")+"</li>"}).join("");
+ $("cb").textContent=xi<4?"답 보기":"처음부터 다시"}
+$("cb").onclick=function(){xi=xi<4?xi+1:0;story()};story();
+
+/* 과목: 이름, 학점, 과목군, 학기(0~5), 색, 표시 */
+var G=["필수기본","필수실무","기반","심화","응용실무"];
+var C=[
+["헌법Ⅰ",3,0,"0",2],["계약법Ⅰ",3,0,"0",0],["불법행위법",2,0,"0",0],
+["형법Ⅰ",3,0,"0",1],["법률정보조사와 법률문장론",1,1,"0",4],
+["법조윤리",1,1,"0",4],
+["헌법Ⅱ",3,0,"1",2],["계약법Ⅱ",3,0,"01",0],["물권법",3,0,"1",0],
+["형법Ⅱ",3,0,"1",1],["민사소송법Ⅰ",3,0,"1",0],["형사소송법",3,0,"1",1],
+["법문서작성",2,1,"23",4],["모의재판",1,1,"34",4],
+["실무수습",1,1,"2345",4],
+["행정법Ⅰ",3,2,"2",2],["행정법Ⅱ",3,2,"3",2],["헌법소송법",3,2,"3",2],
+["민사소송법Ⅱ",3,2,"2",0],["채권담보법",3,2,"2",0],
+["손해배상법",3,2,"3",0],["친족상속법",3,2,"3",0],
+["민사집행법",3,2,"3",0],["회사법",4,2,"2",0],
+["국제거래법",3,2,"2",3],["공정거래법",3,2,"2",3],
+["조세법Ⅰ",3,2,"2",3],["조세법Ⅱ",3,2,"3",3],["사회보장법",3,2,"2",3],
+["민법통합사례연구",3,3,"24",0],["민사소송사례연구",3,3,"35",0],
+["헌법통합사례연구",3,3,"24",2],["행정법통합사례연구",3,3,"24",2],
+["경제형법",3,3,"24",1],["로마법",3,3,"24",0,"f"],
+["비교사법",3,3,"35",0],["제조물책임법",2,3,"35",0],
+["입법학",3,3,"24",2],["복지국가와 헌법",2,3,"24",2],
+["입헌주의와 민주주의",3,3,"35",2,"f"],["지방자치법",3,3,"24",2],
+["경찰행정법",3,3,"35",2],["자본시장법",3,3,"24",0],
+["도산법",3,3,"35",0],["국제투자법",3,3,"3",0,"i"],
+["비교회사지배구조론",3,3,"35",0,"i"],["국제운송물류법",2,3,"24",0],
+["법인세법",3,3,"24",3],["국제조세",3,3,"35",3],
+["민사법응용",3,4,"2345",0],["민사소송실무",3,4,"35",0],
+["형사소송실무",3,4,"24",1],["형사법문서작성실무",2,4,"35",1],
+["검찰실무Ⅰ",3,4,"35",1],["경찰실무",2,4,"35",1],
+["회사소송실무",2,4,"35",0],["회사자문실무",2,4,"24",0],
+["기업인수합병의 이론과 실무",3,4,"35",0],["민사리걸클리닉",2,4,"24",0]];
+var base={"계약법Ⅱ":1,"법문서작성":3,"모의재판":4,"실무수습":2},
+ best={"행정법Ⅰ":2,"회사법":2,"민사소송법Ⅱ":2,"채권담보법":2,"국제거래법":2,
+ "형사소송실무":2,"행정법Ⅱ":3,"친족상속법":3,"민사집행법":3,
+ "검찰실무Ⅰ":3,"형사법문서작성실무":3,"입헌주의와 민주주의":3,
+ "민법통합사례연구":4,"헌법통합사례연구":4,"행정법통합사례연구":4,
+ "민사법응용":4,"민사소송사례연구":5,"비교회사지배구조론":5,
+ "회사소송실무":5};
+function plan0(full){var p={};C.forEach(function(c){
+ if(c[2]<2)p[c[0]]=c[0] in base?base[c[0]]:+c[3];
+ else if(full&&c[0] in best)p[c[0]]=best[c[0]]});return p}
+db.p=(function(q){var p=plan0(!q);
+ if(q)C.forEach(function(c){if(c[3].indexOf(q[c[0]])>=0&&q[c[0]]!=null)
+  p[c[0]]=+q[c[0]]});return p})(db.p);
+var SN=["1학기","2학기"],yr=0;
+$("years").innerHTML=[0,1,2].map(function(y){return "<div><h3>"+(y+1)+
+ "학년</h3>"+[0,1].map(function(k){var i=y*2+k;
+ return '<div class="sem"><h4 tabindex="-1" id="h'+i+'"><span>'+(y+1)+
+ "학년 "+SN[k]+'</span><span></span></h4><ul id="u'+i+'"></ul>'+(i>1?
+ '<div class="add"><select id="a'+i+'" aria-label="'+(y+1)+"학년 "+SN[k]+
+ '에 넣을 과목"></select><button data-a="'+i+'">넣기</button></div>':"")+
+ "</div>"}).join("")+"</div>"}).join("");
+$("key").innerHTML=["민사법·상사법","형사법","공법","선택과목 분야",
+ "필수실무"].map(function(n,i){return '<span style="'+(i<4?K(i):
+ "--k:var(--edge)")+'">'+n+"</span>"}).join("");
+function svg(d){return '<svg width="20" height="20" viewBox="0 0 24 24" '+
+ 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '+
+ 'stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'}
+function nm(i){return (i>>1)+1+"학년 "+SN[i%2]}
+function table(msg){
+ var g=[0,0,0,0,0],t=[0,0,0,0,0,0],sum=0,ii=0,ff=0;
+ for(var i=0;i<6;i++){
+  $("u"+i).innerHTML=C.map(function(c,n){
+   if(db.p[c[0]]!==i)return "";
+   t[i]+=c[1];g[c[2]]+=c[1];sum+=c[1];
+   if(c[5]==="i")ii+=c[1];if(c[5]==="f")ff+=c[1];
+   return '<li style="'+(c[4]<4?K(c[4]):"--k:var(--edge)")+'"><span>'+
+   c[0]+"<small>"+G[c[2]]+(c[5]?c[5]==="i"?", 국제·비교":", 기초·연계":"")+
+   ", "+c[1]+"학점</small></span>"+(c[3].length>1?
+   '<button class="ic" data-m="'+n+'" title="다른 학기로" aria-label="'+c[0]+
+   ' 다른 학기로 옮기기">'+svg("M4 8h15l-4-4M20 16H5l4 4")+"</button>":"")+
+   (c[2]>1?'<button class="ic" data-x="'+n+'" title="빼기" aria-label="'+
+   c[0]+' 빼기">'+svg("M6 6l12 12M18 6L6 18")+"</button>":"")+"</li>"})
+   .join("");
+  $("h"+i).lastChild.textContent=t[i]+"학점";
+  if(i>1)$("a"+i).innerHTML='<option value="">과목 고르기</option>'+
+   [2,3,4].map(function(k){var o=C.map(function(c,n){
+    return c[2]===k&&!(c[0] in db.p)&&
+     c[3].indexOf(i)>=0?
+     '<option value="'+n+'">'+c[0]+" ("+c[1]+"학점)</option>":""}).join("");
+    return o&&'<optgroup label="'+G[k]+'">'+o+"</optgroup>"}).join("")}
+ var R=[["졸업 학점",sum,90],["필수",g[0]+g[1],35],["기반",g[2],18],
+  ["심화",g[3],12],["응용실무",g[4],5],["국제·비교법",ii,3],
+  ["기초법학",ff,3]];
+ $("need").innerHTML=R.map(function(r){return "<div><span>"+r[0]+
+  '</span><i style="--f:'+Math.min(1,r[1]/r[2])+'"></i><em>'+(r[1]>=r[2]?
+  "<b>"+r[1]+"</b>/"+r[2]+" 충족":"<b>"+r[1]+"</b>/"+r[2]+"학점")+
+  "</em></div>"}).join("");
+ var bad=[];
+ t.forEach(function(v,i){if(v>20)bad.push(nm(i)+"가 "+v+
+  "학점이에요. 한 학기 최대는 20학점이에요.")});
+ var low=t.findIndex(function(v){return v<6}),lack=R.filter(function(r){return r[1]<r[2]}).map(function(r){
+  return r[0]+" "+(r[2]-r[1])+"학점"});
+ $("pm").textContent=(msg?msg+" ":"")+(bad[0]||(lack.length?
+  "아직 부족해요: "+lack.join(", ")+".":low>=0?nm(low)+"가 "+t[low]+
+  "학점이에요. 한 학기에 6학점 이상 들어야 해요.":
+  "졸업 학점 요건을 모두 채웠어요."))}
+$("years").onclick=function(e){
+ var b=e.target.closest("button");if(!b)return;
+ var o=b.dataset,c,i,m;
+ if(o.m){c=C[o.m];m=c[3];
+  i=+m[(m.indexOf(db.p[c[0]])+1)%m.length];db.p[c[0]]=i;save();
+  table(c[0]+": "+nm(i)+"로 옮겼어요.");
+  year(i>>1);
+  document.querySelector('[data-m="'+o.m+'"]').focus()}
+ else if(o.x){c=C[o.x];i=db.p[c[0]];delete db.p[c[0]];save();
+  table(c[0]+": 뺐어요.");$("h"+i).focus({preventScroll:true})}
+ else{m=$("a"+o.a).value;if(!m)return $("a"+o.a).focus();
+  c=C[m];db.p[c[0]]=+o.a;save();
+  table(c[0]+": "+nm(+o.a)+"에 넣었어요.");$("a"+o.a).focus()}};
+$("p0").onclick=function(){db.p=plan0(1);save();table("추천안으로 돌아왔어요.")};
+$("p1").onclick=function(){db.p=plan0(0);save();table("선택과목을 모두 뺐어요.")};
+function year(y){yr=y;press($("yb"),y);
+ [].forEach.call($("years").children,function(d,j){
+  d.className=j===y?"on":""})}
+group("yb",["1학년","2학년","3학년"],function(i){
+ if($("yb").children.length===3)year(i);else
+ $("years").children[0].className="on"});
+table();
+
+/* 특성화 */
+var W=[
+["공공거버넌스와 법",["행정법Ⅰ·Ⅱ","헌법소송법","사회보장법","지방자치법","입법학",
+ "복지국가와 헌법","경찰행정법"],
+"공법 400점과 겹쳐요. 공직, 국회, 헌법재판에 관심 있으면 시험 공부와 함께 갈 수 있어요.",
+"2학년에 행정법과 헌법소송법부터 넣어요."],
+["글로벌비즈니스와 법",["국제거래법","공정거래법","조세법Ⅰ","자본시장법","도산법",
+ "법인세법","기업인수합병의 이론과 실무"],
+"로펌을 생각하면 잘 맞아요. 국제거래법은 변호사시험 선택과목이기도 해요.",
+"2학년 1학기 국제거래법으로 시작하고, 자본시장법은 회사법을 들은 뒤에 넣어요."],
+["의료·과학기술과 법",[],
+"첨단의료, 기후변화, 인공지능 같은 주제를 다뤄요. 학교에 의료·과학기술법 센터가 있고 "+
+"학회가 의과대학과 공동연구를 해요. 과목 이름과 학기는 확인하지 못했어요.",
+"이공계나 의료 배경이 있으면 1학년에 학회부터 찾아가요."]];
+group("tb",W.map(function(w){return w[0]}),function(i){var w=W[i];
+ $("tk").innerHTML="<p>"+w[2]+"<sup>"+(i<2?17:"18, 19")+"</sup></p>"+
+ (w[1].length?"<p><b>이어지는 과목</b> "+w[1].join(", ")+"</p>":"")+
+ "<p><b>"+w[3]+"</b></p>"});
+
 /* 진로 */
 var J=[
 ["대형 로펌",[3,4,5],"1학년 겨울에 이미 뽑아요",
@@ -791,6 +1181,7 @@ if("IntersectionObserver" in window){
 /* 출처 */
 var LT="https://www.lawtimes.co.kr/news/articleView.html?idxno=";
 var LS="https://www.lawschooltimes.com/news/articleView.html?idxno=";
+var YL="https://lawschool.yonsei.ac.kr/law/";
 var YS="https://ycms.yonsei.ac.kr/template05/graduate/";
 $("refs").innerHTML=[
 ["제16회 시험 공고 보도",
@@ -825,7 +1216,25 @@ $("refs").innerHTML=[
 "https://www.konkuk.ac.kr/bbs/lawschool/1080/1221179/download.do",
 "2026 임용 결과, 법률신문",LT+"220158",
 "로스쿨별 현황, 베리타스알파",
-"https://www.veritas-a.com/news/articleView.html?idxno=608305"]
+"https://www.veritas-a.com/news/articleView.html?idxno=608305"],
+["연세대 교과목 편성",YL+"graduate/courses02.do"],
+["연세대 특성화 소개",YL+"graduate/courses01.do",
+"장학 안내",YL+"graduate/scholarship02.do",
+"공지사항",YL+"board/g_notice.do",
+"2026학년도 신입생 선발 결과","https://law.yonsei.ac.kr/law/board/g_notice.do?"+
+"mode=download&articleNo=466244&attachNo=207081"],
+["연세대 16기 수기, 로스쿨타임즈",LS+"11142",
+"학회와 동아리",YL+"life/YSL.do",
+"공익법률지원센터","https://legalclinic.yonsei.ac.kr/"],
+["민법 선행학습 5대 원칙, 법률저널",
+"https://www.lec.co.kr/news/articleView.html?idxno=42853",
+"물권법 주제 정리, 법률저널",
+"http://www.lec.co.kr/news/articleView.html?idxno=37950"],
+["입학 전까지 해야 할 일, 로스쿨타임즈",LS+"2096",
+"1학년 공부 회고록, 로스쿨타임즈",LS+"12128"],
+["민법","https://www.law.go.kr/법령/민법"],
+["사법연수원 재판실무 교육",
+"https://jrti.scourt.go.kr/jrti/training/training_02/training_02_01/index.html"]
 ].map(function(r){var a=[];
  for(var i=0;i<r.length;i+=2)a.push('<a href="'+r[i+1]+
  '" target="_blank" rel="noopener">'+r[i]+"</a>");
